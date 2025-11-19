@@ -48,8 +48,8 @@ const CalendarContainer = ({ schedule, auth }: CalendarContainerProps) => {
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null);
   // NEW - Modal state: seçili event bilgisi
   const [selectedEvent, setSelectedEvent] = useState<any>(null);
-  // NEW - Sidebar state: açık/kapalı durumu (desktop'ta açık, mobilde kapalı başlar)
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
+  // NEW - Sidebar state: açık/kapalı durumu (kullanıcı staff seçene kadar kapalı)
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   // NEW - Current month state (for month navigator)
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
 
