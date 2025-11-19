@@ -1,0 +1,593 @@
+.profile-calendar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.profile-info h2 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #020617;
+}
+
+.profile-info p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+/* Email satırı */
+.profile-info p:nth-of-type(1) {
+  font-size: 20px;
+  color: #4b5563;
+}
+
+/* Rol satırı (normal durum) */
+.profile-info p:nth-of-type(2):not(.error-text) {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
+/* Rol bulunamadı / hata durumu */
+.profile-info .error-text {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.calendar-section {
+  background-color: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  /* height: 100%; */
+}
+
+.calendar-wrapper {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+.staff-calendar-container {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+  position: relative;
+
+  // Desktop layout: sidebar + calendar yan yana
+  @media (min-width: 1024px) {
+    min-height: auto;
+    height: auto;
+    column-gap: 24px;
+  }
+  
+  // Sidebar ve calendar alanını aynı yükseklikte tut
+  .staff-detail-sidebar {
+    height: auto;
+  }
+
+  > .flex-1 {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: auto;
+  }
+  
+
+  .event-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    overflow: hidden;
+    user-select: none;
+    position: relative;
+
+    .event-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    p {
+      font-size: 12px;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transform: translateY(-1px);
+    }
+
+    svg {
+      flex-shrink: 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  }
+
+  .fc-col-header {
+    width: 100% !important;
+  }
+
+  .fc-scroller {
+    padding-right: 10px;
+
+    .fc-daygrid-body-unbalanced {
+      width: 100% !important;
+
+      table {
+        width: 100% !important;
+      }
+    }
+  }
+
+  .fc-scroller::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .fc-scroller::-webkit-scrollbar-track {
+    background: #ffffff;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .fc-scroller::-webkit-scrollbar-thumb {
+    background: #19979c;
+    border-radius: 4px;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-null {
+    background: none;
+  }
+
+  .event {
+    padding: 0;
+    text-transform: capitalize;
+    border: none;
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    box-sizing: border-box;
+
+    .fc-event-title {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow-x: hidden;
+    }
+  }
+
+  // FullCalendar dış event kapsayıcısını nötrleştir
+  .fc .fc-daygrid-event.fc-h-event,
+  .fc-daygrid-event.fc-event,
+  a.fc-daygrid-event.fc-h-event {
+    --fc-event-bg-color: transparent !important;
+    --fc-event-border-color: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  // İçteki pill tasarımı (Morning / Night)
+  .fc-daygrid-event.event-morning .fc-event-main {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    border-radius: 999px;
+    padding: 6px 10px;
+    background: linear-gradient(90deg, #fef9c3, #fde047, #f59e0b);
+    color: #020617;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+  }
+
+  .fc-daygrid-event.event-night .fc-event-main {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    border-radius: 9999px;
+    padding: 6px 10px;
+    background: linear-gradient(90deg, #020617, #0f172a, #1d4ed8);
+    color: #f9fafb;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.55);
+  }
+
+  .event {
+
+    &.highlight::before,
+    &.highlight::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 12px;
+      background-color: rgb(56, 56, 56);
+      transform: rotate(45deg);
+    }
+
+    &.highlight::before {
+      left: -9px;
+      bottom: -9px;
+    }
+
+    &.highlight::after {
+      right: -9px;
+      top: -9px;
+    }
+
+    &.invalid-date {
+      position: relative;
+      border: 1px dashed #888888 !important;
+      opacity: 0.7;
+      filter: grayscale(30%);
+    }
+  }
+
+  .bg-one {
+    background: #fcc729;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-two {
+    background: #ff8847;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-three {
+    background: #c0c033;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-four {
+    background: #32a852;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-five {
+    background: #32a8a2;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-six {
+    background: #327ba8;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-seven {
+    background: #3244a8;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-eight {
+    background: #5a32a8;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-nine {
+    background: #a832a4;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-ten {
+    background: #fffe88;
+    border: 1px solid #000000;
+
+    .fc-event-main {
+      color: #000000 !important;
+    }
+  }
+
+  .bg-eleven {
+    background: #c2068a;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twelve {
+    background: #c28d06;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirteen {
+    background: #a2c206;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-fourteen {
+    background: #3bc206;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-fifteen {
+    background: #108f7c;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-sixteen {
+    background: #10278f;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-seventeen {
+    background: #51108f;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-eighteen {
+    background: #118f22;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-nineteen {
+    background: #620878;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty {
+    background: #40690a;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-one {
+    background: #81f4cf;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-two {
+    background: #09aa1d;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-three {
+    background: #60d3e1;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-four {
+    background: #8de149;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-five {
+    background: #74db6c;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-six {
+    background: #47216b;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-seven {
+    background: #447804;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-eight {
+    background: #933862;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-twenty-nine {
+    background: #7ff932;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty {
+    background: #2a7626;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-one {
+    background: #b6065f;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-two {
+    background: #52e6d3;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-three {
+    background: #c8b062;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-four {
+    background: #a749b7;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-five {
+    background: #c1e87c;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-six {
+    background: #13249d;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-seven {
+    background: #01c40b;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-eight {
+    background: #2e6332;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-thirty-nine {
+    background: #70ae19;
+    border: 1px solid #ffffff;
+  }
+
+  .bg-forty {
+    background: #b3524c;
+    border: 1px solid #ffffff;
+  }
+
+  .staffs {
+    width: 32%;
+    margin-right: 3%;
+    height: inherit;
+    overflow-y: auto;
+    margin-bottom: auto;
+    text-transform: capitalize;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #ffffff;
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.2);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #19979c;
+      border-radius: 4px;
+      border: 1px solid #ffffff;
+    }
+
+    div {
+      border-bottom: 1px solid #dddddd;
+      display: flex;
+      align-items: center;
+      min-height: 32px;
+      margin: 4px;
+      padding-left: 8px;
+      transition: all 0.3s;
+      cursor: pointer;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+.staff-list {
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .staff {
+    min-height: 32px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    color: #19979c;
+    border: 1px solid #19979c;
+    border-radius: 8px;
+    text-transform: capitalize;
+    transition: all 0.3s;
+    cursor: pointer;
+
+    svg path {
+      fill: #19979c;
+      transition: all 0.3s;
+    }
+
+    &.active {
+      background: #19979c;
+      color: #ffffff;
+
+      svg path {
+        fill: #ffffff;
+      }
+    }
+
+    p {
+      color: inherit;
+    }
+  }
+}
+
+// Pair günleri (tek ve çoklu)
+.highlightedPair-0-top, .highlightedPair-0-bottom {
+  background-color: rgba(34, 197, 94, 0.08) !important;
+}
+.highlightedPair-0-top { border-top: 5px solid rgba(34, 197, 94, 0.6) !important; }
+.highlightedPair-0-bottom { border-bottom: 5px solid rgba(34, 197, 94, 0.6) !important; }
+
+.highlightedPair-1-top, .highlightedPair-1-bottom {
+  background-color: rgba(239, 68, 68, 0.08) !important;
+}
+.highlightedPair-1-top { border-top: 5px solid rgba(239, 68, 68, 0.6) !important; }
+.highlightedPair-1-bottom { border-bottom: 5px solid rgba(239, 68, 68, 0.6) !important; }
+
+.highlightedPair-2-top, .highlightedPair-2-bottom {
+  background-color: rgba(59, 130, 246, 0.08) !important;
+}
+.highlightedPair-2-top { border-top: 5px solid rgba(59, 130, 246, 0.6) !important; }
+.highlightedPair-2-bottom { border-bottom: 5px solid rgba(59, 130, 246, 0.6) !important; }
+
+.highlightedPair-3-top, .highlightedPair-3-bottom {
+  background-color: rgba(168, 85, 247, 0.08) !important;
+}
+.highlightedPair-3-top { border-top: 5px solid rgba(168, 85, 247, 0.6) !important; }
+.highlightedPair-3-bottom { border-bottom: 5px solid rgba(168, 85, 247, 0.6) !important; }
+
+.highlightedPair-4-top, .highlightedPair-4-bottom {
+  background-color: rgba(236, 72, 153, 0.08) !important;
+}
+.highlightedPair-4-top { border-top: 5px solid rgba(236, 72, 153, 0.6) !important; }
+.highlightedPair-4-bottom { border-bottom: 5px solid rgba(236, 72, 153, 0.6) !important; }
+
+// NEW - Off days (turuncu highlight)
+// NEDEN turuncu? Uyarı rengi, izin günleri dikkat çekmeli
+.highlighted-date-orange {
+  border-bottom: 5px solid rgba(249, 115, 22, 0.6) !important; // Turuncu (orange-500)
+  background-color: rgba(249, 115, 22, 0.08) !important; // Çok açık turuncu arka plan
+}
+
+// NEW - Schedule dışı günler (disabled)
+// NEDEN gri? Disabled = pasif = gri (universal convention)
+.date-range-disabled {
+  opacity: 0.4 !important; // Soluk
+  background-color: rgba(156, 163, 175, 0.1) !important; // Çok açık gri (gray-400)
+  pointer-events: none; // Tıklanamaz
+  cursor: not-allowed !important;
+}
